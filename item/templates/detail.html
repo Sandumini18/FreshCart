@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}{{item.name}}{% endblock %}
+
+{% block content %}
+    <div class="flex py-24 px-40">
+        <img src="{{item.image.url}}" class="size-64 m-4 border-4 border-green-500 rounded-br-xl rounded-tl-xl">
+        <div class="py-12 px-40">
+            <div class="space-y-2 font-semibold text-2xl">
+                <p>{{item.name}}</p>
+                <p>Rs.{{item.price}}0</p>
+                <p>{{item.quantity}}{{item.unit.symbol}}</p>
+            </div>
+            <a href="#">
+                <div class="bg-green-100 my-4 py-3 rounded text-center">Add to cart</div>
+            </a>
+        </div>
+    </div>
+{% endblock %}

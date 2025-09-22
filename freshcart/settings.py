@@ -27,6 +27,7 @@ DEBUG = True
 
 ALLOWED_HOSTS = []
 
+LOGIN_URL = '/user/login/'
 LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDIRECT_URL = '/'
 
@@ -84,8 +85,8 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'grocery_db',
-        'USER': 'username',
-        'PASSWORD': 'password',
+        'USER': 'root',
+        'PASSWORD': 'Nikini',
         'HOST': '127.0.0.1',
         'PORT': '3306',
     }

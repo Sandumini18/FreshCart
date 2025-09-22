@@ -13,8 +13,11 @@
                 </div>
                 <div class="m-4 ml-20 ">
                     <p>{{item.item.name}}</p>
-                    <p>{{item.item.quantity}}{{item.item.unit.symbol}}</p>
-                    <p>Rs.{{item.item.price}}.0</p>
+                    <form method="post" action="{% url 'cart:edit_cart' item.id%}">
+                        {% csrf_token %}
+                        <input type="number" name="quantity" value="{{item.quantity}}" onchange="this.form.submit()">{{item.item.unit.symbol}}
+                    </form>
+                    <p>Rs.{{item.price}}.0</p>
                 </div>
             </div>
             <div class="flex justify-end mr-12">
@@ -27,8 +30,8 @@
     </div>
     <div class="p-4 m-4">
         <p>{{cart.user.username}}</p>
-        <p>{{cart.created_at}}</p>
-        <p>{{cart.total_price}}</p>
+        <p>{{cart.updated_at}}</p>
+        <p>Total price: Rs.{{cart.total_price}}0</p>
     </div>
 </div>
 {% endblock %}
